@@ -1,7 +1,7 @@
-# Agentic Roleplay System Blueprint (Open WebUI + OpenRouter + Local ComfyUI)
+# Myst — Agentic Roleplay System Blueprint (Open WebUI + OpenRouter + Local ComfyUI)
 
 ## 1. System Architecture
-A Docker-free, native Python (`uv`) deployment on Windows 11, bound to `0.0.0.0:8080` so it can be accessed seamlessly from any browser on your LAN or Tailscale network (including your 2017 MacBook).
+A Docker-free, native Python (`uv`) deployment on Windows 11 rooted in `C:\myst\` (backed by the `myst` GitHub repository), bound to `0.0.0.0:8080` so it can be accessed seamlessly from any browser on your LAN or Tailscale network (including your 2017 MacBook).
 
 * **Frontend & Orchestrator:** Open WebUI (`open-webui` via `uvx` on Python 3.12)
 * **Chat Brain:** OpenRouter (`https://openrouter.ai/api/v1`)
@@ -11,13 +11,14 @@ A Docker-free, native Python (`uv`) deployment on Windows 11, bound to `0.0.0.0:
 
 ---
 
-## 2. Workspace Directory Structure (`C:\Roleplay\`)
-Create the following folder structure on your Windows 11 host:
+## 2. Workspace & GitHub Repo Structure (`C:\myst\`)
+Create the following folder structure inside your `myst` repository on Windows 11:
 
 ```text
-C:\Roleplay\
-├── agentic_rp_system_plan.md
-├── start_rp_stack.ps1
+C:\myst\
+├── .gitignore
+├── myst_system_plan.md
+├── start_myst_stack.ps1
 ├── lore\                  # Plain-text (.txt) or Markdown (.md) source books & world lore
 ├── scenes\                # Compact TLDR "scene cards" created via ((Record this scene))
 ├── transcripts\           # Full raw scene logs referenced by scene cards
@@ -45,16 +46,16 @@ Verify or install these three CLI tools before launching the stack:
 
 ---
 
-## 4. Launcher Script (`C:\Roleplay\start_rp_stack.ps1`)
-Save this script to launch both the filesystem MCP bridge (`mcpo`) and Open WebUI natively without Docker:
+## 4. Launcher Script (`C:\myst\start_myst_stack.ps1`)
+Save this script inside `C:\myst\` to launch both the filesystem MCP bridge (`mcpo`) and Open WebUI natively without Docker:
 
 ```powershell
-# Ensure persistent storage outside temporary uvx caches
+# Ensure persistent Open WebUI storage outside temporary uvx caches and outside git tracking
 $env:DATA_DIR = "C:\open-webui\data"
 New-Item -ItemType Directory -Force -Path $env:DATA_DIR | Out-Null
 
-# 1. Start the MCP Filesystem -> OpenAPI bridge in a background window
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem C:\Roleplay"
+# 1. Start the MCP Filesystem -> OpenAPI bridge pointed at C:\myst
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem C:\myst"
 
 # Brief pause so mcpo binds port 8000 first
 Start-Sleep -Seconds 3
@@ -98,7 +99,7 @@ uvx --python 3.12 open-webui@latest serve --host 0.0.0.0 --port 8080
 ### D. Attach the Local Filesystem Tools (`mcpo`)
 1. Go to **Admin Panel > Settings > External Tools** (or **Workspace > Tools**).
 2. Add an OpenAPI tool server pointing to `http://127.0.0.1:8000` (OpenAPI spec at `http://127.0.0.1:8000/openapi.json`).
-3. Confirm `read_file`, `write_file`, `edit_file`, `search_files`, and `list_directory` register cleanly.
+3. Confirm `read_file`, `write_file`, `edit_file`, `search_files`, and `list_directory` register cleanly against `C:\myst`.
 
 ---
 
@@ -110,7 +111,7 @@ Create a custom preset under **Workspace > Models** tied to your OpenRouter chat
 
 ### System Prompt Template
 ```text
-You are the Game Master and narrator for an immersive, long-form, lore-accurate roleplay. You have direct read, search, and write access to the campaign workspace via your filesystem tools.
+You are the Game Master and narrator for an immersive, long-form, lore-accurate roleplay. You have direct read, search, and write access to the `myst` campaign workspace via your filesystem tools.
 
 ### 1. Grounded Lore & Zero Hallucination
 - Never guess or invent canonical facts, geography, customs, minor houses, or historical details.
