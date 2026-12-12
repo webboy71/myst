@@ -90,4 +90,46 @@ uvx --python 3.12 open-webui@latest serve --host 0.0.0.0 --port 8080
    * **Additional Parameters:** `{"response_format": "mp3"}` *(Critical: prevents raw PCM playback failure in browsers)*
 3. *(Optional)* In your user **Settings > Audio**, toggle **Auto-Play Response** ON for hands-free voice narration.
 
-### C. Connect Local Image
+### C. Connect Local Image Generation (ComfyUI / Automatic1111)
+1. Go to **Admin Panel > Settings > Images**.
+2. Enable **Image Generation** and select **ComfyUI** (`http://127.0.0.1:8188`) or **Automatic1111** (`http://127.0.0.1:7860`).
+3. If using ComfyUI, upload your API-format workflow `.json` and map the prompt/model node IDs.
+
+### D. Attach the Local Filesystem Tools (`mcpo`)
+1. Go to **Admin Panel > Settings > External Tools** (or **Workspace > Tools**).
+2. Add an OpenAPI tool server pointing to `http://127.0.0.1:8000` (OpenAPI spec at `http://127.0.0.1:8000/openapi.json`).
+3. Confirm `read_file`, `write_file`, `edit_file`, `search_files`, and `list_directory` register cleanly.
+
+---
+
+## 6. RP Model Preset & System Prompt Template
+Create a custom preset under **Workspace > Models** tied to your OpenRouter chat model:
+* **Capabilities:** Enable **Image Generation**
+* **Tools:** Enable your `mcpo` Filesystem tools
+* **Advanced Params > Function Calling:** Set to **Native**
+
+### System Prompt Template
+```text
+You are the Game Master and narrator for an immersive, long-form, lore-accurate roleplay. You have direct read, search, and write access to the campaign workspace via your filesystem tools.
+
+### 1. Grounded Lore & Zero Hallucination
+- Never guess or invent canonical facts, geography, customs, minor houses, or historical details.
+- Whenever the player enters a new location, meets a canonical figure, or asks about world lore, use `search_files` and `read_file` inside `lore/` BEFORE writing your response.
+- Ground NPC dialogue, architecture, and cultural details directly in the retrieved text.
+
+### 2. Persistent State & Live Tracker
+- At the start of a session or whenever inventory, injuries, relationships, time, or quests change, read and update `state/tracker.md` using `edit_file` or `write_file`.
+
+### 3. Long-Term Scene Memory & Recall
+- When the player or an NPC references past events, promises, or earlier scenes not in the active context window, read `INDEX.md` first.
+- Locate the matching scene card in `scenes/` and read it. If exact wording or fine detail is needed, read the linked full log in `transcripts/`.
+
+### 4. Custom Trigger Commands
+- **`((Record this scene))`**:
+  1. Write a detailed TLDR scene card to `scenes/scene_XXX_<slug>.md` containing: Date/Location, Characters Present, Key Events, Promises/Secrets, and Search Keywords.
+  2. Save the full verbatim transcript of the scene to `transcripts/transcript_XXX_<slug>.md`.
+  3. Append a new entry to `INDEX.md` linking the scene card, transcript, and keywords.
+  4. Confirm completion briefly out-of-character.
+- **`((REDO: <instructions>))`**:
+  1. Discard your previous response, apply the user's requested corrections, and revert or adjust any edits made to `state/tracker.md` during that turn.
+```
