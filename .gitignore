@@ -1,0 +1,31 @@
+# Myst GitHub Repository .gitignore
+
+# Large raw lore books (keep directory structure)
+lore/*.txt
+lore/*.pdf
+lore/*.epub
+lore/*.mobi
+!lore/.gitkeep
+
+# Personal raw transcripts (keep directory structure)
+transcripts/*.md
+transcripts/*.txt
+!transcripts/.gitkeep
+
+# Open WebUI / Python runtime & local data
+data/
+.webui_secret_key
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
