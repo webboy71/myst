@@ -7,13 +7,13 @@
 ## 1. Starting & Stopping the Stack
 
 1. **Start Local Image Backend (Optional):** Launch ComfyUI (`http://127.0.0.1:8188`) or Automatic1111 (`http://127.0.0.1:7860`) if you want inline scene images.
-2. **Launch Myst:** Run `C:\myst\start_myst_stack.ps1` in PowerShell.
-   * Terminal 1 runs `mcpo` on `http://127.0.0.1:8000` (exposing `C:\myst` as OpenAPI tools).
+2. **Launch Myst:** In PowerShell, navigate into the repo folder and run `.\start_myst_stack.ps1`.
+   * Terminal 1 runs `mcpo` on `http://127.0.0.1:8000` (exposing the repo root as OpenAPI tools; the path is resolved dynamically from the script's own location, so it doesn't have to be `C:\myst`).
    * Terminal 2 runs Open WebUI on `http://0.0.0.0:8080`.
 3. **Connect from Any Device:**
    * **On Windows 11:** Open `http://localhost:8080`
    * **On MacBook / Tablet (LAN or Tailscale):** Open `http://<windows-ip>:8080`
-4. **Stop:** Press `Ctrl + C` in both PowerShell windows. All chats are stored in `C:\open-webui\data`, and all campaign files remain plain Markdown/text inside `C:\myst\`.
+4. **Stop:** Press `Ctrl + C` in both PowerShell windows. All chats are stored in `C:\open-webui\data`, and all campaign files remain plain Markdown/text inside the repo folder.
 
 ---
 
@@ -31,11 +31,11 @@ The model will read your current stats, inventory, and location from `state/trac
 ## 3. Daily Play & Commands
 
 ### Grounded Lore Lookups (Automatic)
-Whenever you enter a new region, ask about an obscure historical event, or speak with a canonical faction, the model automatically runs `search_files` and `read_file` against `C:\myst\lore\` before replying—preventing hallucinated world details.
-* **Adding Lore:** Drop any `.txt` or `.md` files (world bibles, character bios, faction guides, or full novels) into `C:\myst\lore\`. No re-indexing is required; `mcpo` searches them live.
+Whenever you enter a new region, ask about an obscure historical event, or speak with a canonical faction, the model automatically runs `search_files` and `read_file` against the repo's `lore\` folder before replying—preventing hallucinated world details.
+* **Adding Lore:** Drop any `.txt` or `.md` files (world bibles, character bios, faction guides, or full novels) into the repo's `lore\` folder. No re-indexing is required; `mcpo` searches them live.
 
 ### Live State Tracking (Automatic)
-Whenever you gain/spend items, take injuries, change locations, or alter an NPC relationship, the model updates `C:\myst\state\tracker.md`. You can open `tracker.md` in any text editor mid-session to inspect or manually tweak values.
+Whenever you gain/spend items, take injuries, change locations, or alter an NPC relationship, the model updates `state\tracker.md`. You can open `tracker.md` in any text editor mid-session to inspect or manually tweak values.
 
 ### `((Record this scene))` — Archiving Long-Term Memory
 When a major scene or chapter finishes (or before starting a fresh chat thread to save context tokens), type:
@@ -43,14 +43,16 @@ When a major scene or chapter finishes (or before starting a fresh chat thread t
 ((Record this scene))
 ```
 The model will:
-1. Write a structured TLDR **Scene Card** to `scenes/scene_XXX_<slug>.md`.
+1. Determine the next number by scanning `scenes/` for the highest existing `scene_XXX` number and `INDEX.md`, then write a structured TLDR **Scene Card** to `scenes/scene_XXX_<slug>.md` using the next sequential number.
 2. Save the verbatim dialogue/narration log to `transcripts/transcript_XXX_<slug>.md`.
 3. Add a searchable entry to `INDEX.md`.
+
+> **Scene numbering:** New scene cards/transcripts always use the next number after the highest existing `scenes/scene_XXX_*.md` file, so IDs never collide or depend on guessing.
 
 Later—even 500 messages later in a brand-new chat—if you bring up a promise or event from that scene, the model checks `INDEX.md`, reads the Scene Card, and pulls the exact transcript if needed.
 
 ### `((REDO: <what to change>))` — Fixing a Turn + Rolling Back State
-While Open WebUI lets you edit messages directly, using `((REDO: ...))` instructs the model to both rewrite its last response **and** revert any edits it just made to `state/tracker.md`:
+While Open WebUI lets you edit messages directly, using `((REDO: ...))` instructs the model to both rewrite its last response **and** revert any edits it just made during that turn — including `state/tracker.md` changes, and any scene cards, transcripts, or `INDEX.md` entries it may have archived for that turn:
 ```text
 ((REDO: Keep the guard suspicious, don't let him accept the bribe yet, and restore my 20 silver crowns in tracker.md))
 ```

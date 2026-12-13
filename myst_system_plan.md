@@ -1,7 +1,7 @@
 # Myst — Agentic Roleplay System Blueprint (Open WebUI + OpenRouter + Local ComfyUI)
 
 ## 1. System Architecture
-A Docker-free, native Python (`uv`) deployment on Windows 11 rooted in `C:\myst\` (backed by the `myst` GitHub repository), bound to `0.0.0.0:8080` so it can be accessed seamlessly from any browser on your LAN or Tailscale network (including your 2017 MacBook).
+A Docker-free, native Python (`uv`) deployment on Windows 11 rooted in the folder where you clone the `myst` GitHub repository (this guide uses `C:\myst\` as an example root — the launcher script resolves its own location dynamically, so any folder works), bound to `0.0.0.0:8080` so it can be accessed seamlessly from any browser on your LAN or Tailscale network (including your 2017 MacBook).
 
 * **Frontend & Orchestrator:** Open WebUI (`open-webui` via `uvx` on Python 3.12)
 * **Chat Brain:** OpenRouter (`https://openrouter.ai/api/v1`)
@@ -11,11 +11,11 @@ A Docker-free, native Python (`uv`) deployment on Windows 11 rooted in `C:\myst\
 
 ---
 
-## 2. Workspace & GitHub Repo Structure (`C:\myst\`)
-Create the following folder structure inside your `myst` repository on Windows 11:
+## 2. Workspace & GitHub Repo Structure
+Create the following folder structure inside your `myst` repository (paths are relative to the repo root, e.g. `C:\myst\`):
 
 ```text
-C:\myst\
+myst\                      # Repo root (e.g. C:\myst\)
 ├── .gitignore
 ├── myst_system_plan.md
 ├── start_myst_stack.ps1
@@ -46,21 +46,60 @@ Verify or install these three CLI tools before launching the stack:
 
 ---
 
-## 4. Launcher Script (`C:\myst\start_myst_stack.ps1`)
-Save this script inside `C:\myst\` to launch both the filesystem MCP bridge (`mcpo`) and Open WebUI natively without Docker:
+## 4. Launcher Script (`start_myst_stack.ps1`)
+Save this script in the repo root to launch both the filesystem MCP bridge (`mcpo`) and Open WebUI natively without Docker. The script resolves the repo root from its own location (`$PSScriptRoot`), so it works no matter where the repo is cloned:
 
 ```powershell
+# Refresh PATH so newly installed tools (node, npx, ffmpeg) are available immediately
+$env:PATH = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
+
 # Ensure persistent Open WebUI storage outside temporary uvx caches and outside git tracking
 $env:DATA_DIR = "C:\open-webui\data"
 New-Item -ItemType Directory -Force -Path $env:DATA_DIR | Out-Null
 
-# 1. Start the MCP Filesystem -> OpenAPI bridge pointed at C:\myst
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem C:\myst"
+# Resolve repository root dynamically (works regardless of where the repo is cloned)
+$RepoRoot = $PSScriptRoot
 
-# Brief pause so mcpo binds port 8000 first
-Start-Sleep -Seconds 3
+function Test-PortInUse {
+    param([int]$Port)
+    return [bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
+}
+
+# 1. Start the MCP Filesystem -> OpenAPI bridge (mcpo) pointed at the repo root
+if (Test-PortInUse 8000) {
+    Write-Host "[myst] Port 8000 already has a listener - assuming mcpo is running and reusing it. (If the tools do not appear, check what is actually listening on port 8000.)" -ForegroundColor Yellow
+} else {
+    # Start in its own console window. "." is passed instead of an absolute path and the
+    # child's working directory is set to $RepoRoot, which avoids Start-Process quoting
+    # pitfalls when the repo path contains spaces.
+    Start-Process powershell -WorkingDirectory $RepoRoot -ArgumentList "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem ."
+}
+
+# Wait until mcpo's OpenAPI endpoint responds (poll instead of a blind sleep)
+$deadline = (Get-Date).AddSeconds(30)
+$mcpoReady = $false
+do {
+    Start-Sleep -Milliseconds 500
+    try {
+        $response = Invoke-WebRequest -Uri "http://127.0.0.1:8000/openapi.json" -UseBasicParsing -TimeoutSec 2
+        $mcpoReady = ($response.StatusCode -eq 200)
+    } catch {
+        $mcpoReady = $false
+    }
+} until ($mcpoReady -or (Get-Date) -gt $deadline)
+
+if (-not $mcpoReady) {
+    Write-Warning "[myst] mcpo did not become ready on port 8000. Check the mcpo console window for errors."
+} else {
+    Write-Host "[myst] mcpo ready: http://127.0.0.1:8000/docs" -ForegroundColor Green
+}
 
 # 2. Start Open WebUI bound to all interfaces (0.0.0.0) for LAN/Tailscale access
+if (Test-PortInUse 8080) {
+    Write-Warning "[myst] Port 8080 already has a listener - Open WebUI appears to be running, so no second instance was started. Stopping here."
+    exit 0
+}
+
 uvx --python 3.12 open-webui@latest serve --host 0.0.0.0 --port 8080
 ```
 
@@ -99,7 +138,7 @@ uvx --python 3.12 open-webui@latest serve --host 0.0.0.0 --port 8080
 ### D. Attach the Local Filesystem Tools (`mcpo`)
 1. Go to **Admin Panel > Settings > External Tools** (or **Workspace > Tools**).
 2. Add an OpenAPI tool server pointing to `http://127.0.0.1:8000` (OpenAPI spec at `http://127.0.0.1:8000/openapi.json`).
-3. Confirm `read_file`, `write_file`, `edit_file`, `search_files`, and `list_directory` register cleanly against `C:\myst`.
+3. Confirm `read_file`, `write_file`, `edit_file`, `search_files`, and `list_directory` register cleanly against the repo root (whatever folder `mcpo` was launched from).
 
 ---
 
@@ -127,10 +166,11 @@ You are the Game Master and narrator for an immersive, long-form, lore-accurate 
 
 ### 4. Custom Trigger Commands
 - **`((Record this scene))`**:
-  1. Write a detailed TLDR scene card to `scenes/scene_XXX_<slug>.md` containing: Date/Location, Characters Present, Key Events, Promises/Secrets, and Search Keywords.
+  1. Determine the next scene number by listing the existing `scenes/scene_*.md` files (highest number + 1). Write a detailed TLDR scene card to `scenes/scene_XXX_<slug>.md` containing: Date/Location, Characters Present, Key Events, Promises/Secrets, and Search Keywords.
   2. Save the full verbatim transcript of the scene to `transcripts/transcript_XXX_<slug>.md`.
   3. Append a new entry to `INDEX.md` linking the scene card, transcript, and keywords.
   4. Confirm completion briefly out-of-character.
 - **`((REDO: <instructions>))`**:
   1. Discard your previous response, apply the user's requested corrections, and revert or adjust any edits made to `state/tracker.md` during that turn.
+  2. Also revert or delete any scene cards, transcripts, or `INDEX.md` entries you wrote during that same turn, so the archive stays consistent with the corrected version.
 ```
