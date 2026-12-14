@@ -29,3 +29,9 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local scratch / test artifacts (not for public pushes)
+tmp/
+
+# Local secrets (never commit API keys)
+.env.local

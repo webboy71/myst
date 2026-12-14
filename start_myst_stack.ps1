@@ -8,6 +8,20 @@ New-Item -ItemType Directory -Force -Path $env:DATA_DIR | Out-Null
 # Resolve repository root dynamically (works regardless of where the repo is cloned)
 $RepoRoot = $PSScriptRoot
 
+# Load an optional local secrets file (gitignored) so tools like Myst Voice Director
+# can read OPENROUTER_API_KEY from the environment without it ever being committed.
+$envFile = Join-Path $RepoRoot ".env.local"
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        if ($_ -match '^\s*([^#=][^=]*)=(.*)$') {
+            $name = $matches[1].Trim()
+            $value = $matches[2].Trim()
+            [System.Environment]::SetEnvironmentVariable($name, $value)
+            Set-Item -Path "Env:$name" -Value $value
+        }
+    }
+}
+
 function Test-PortInUse {
     param([int]$Port)
     return [bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)

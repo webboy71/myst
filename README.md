@@ -15,6 +15,12 @@
    * **On MacBook / Tablet (LAN or Tailscale):** Open `http://<windows-ip>:8080`
 4. **Stop:** Press `Ctrl + C` in both PowerShell windows. All chats are stored in `C:\open-webui\data`, and all campaign files remain plain Markdown/text inside the repo folder.
 
+> **API key:** For tools that call OpenRouter (e.g. Myst Voice Director), put your key in a gitignored `.env.local` file at the repo root:
+> ```text
+> OPENROUTER_API_KEY=sk-or-v1-...
+> ```
+> The launcher reads it and exposes it as an env var so tools can use it without any secret being committed.
+
 ---
 
 ## 2. Starting a New Session
@@ -90,11 +96,24 @@ python dice.py '5d10>=6'
 
 ---
 
-## 5. Multimedia Controls (TTS & Scene Images)
+## 5. Multi-Voice TTS (Myst Voice Director)
 
-* **On-Demand TTS:** Click the **speaker icon** beneath any AI message to stream MP3 narration via OpenRouter.
-* **Auto-Play TTS:** Open your personal **Settings > Audio** in Open WebUI and toggle **Auto-Play Response** ON so every turn plays aloud automatically.
-* **Scene Images:** Toggle **Image** ON in the chat composer's `+` menu (or ask the GM to generate a scene visual) to render an image via your local ComfyUI/A1111 backend directly in the chat stream.
+For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per line**. It drives the **Fish Audio `drama-3`** model, which reads a bracketed voice direction before each line.
+
+**Script format the GM uses:**
+```text
+[calm, low narrator] The rain fell across the Sump.
+[gruff male guard, suspicious] Halt. State your business.
+[young female netrunner, confident] I have a message for Mama Ozu.
+```
+
+The rendered MP3 is saved to `tmp/scene_<hash>.mp3` (gitignored) so you can play it in the desktop app.
+
+* **On-Demand TTS (single voice):** Click the **speaker icon** beneath any AI message to stream narration via OpenRouter (currently `google/gemini-2.5-flash-tts`).
+* **Auto-Play TTS:** In your **Settings > Audio**, toggle **Auto-Play Response** ON so every turn plays aloud.
+* **Scene Images:** Toggle **Image** ON in the composer's `+` menu (or ask the GM) to render an image via ComfyUI/A1111.
+
+> **Note:** Fish Audio `drama-3` uses voice *directions* (not named voices), so it works through the `voice_scene` tool — not through Open WebUI's built-in voice dropdown. The built-in speaker button uses Gemini.
 
 ---
 
