@@ -114,6 +114,8 @@ The rendered MP3 is saved to `tmp/scene_<hash>.mp3` (gitignored) so you can play
 * **Scene Images:** Toggle **Image** ON in the composer's `+` menu (or ask the GM) to render an image via ComfyUI/A1111.
 
 > **Note:** Fish Audio `drama-3` uses voice *directions* (not named voices), so it works through the `voice_scene` tool — not through Open WebUI's built-in voice dropdown. The built-in speaker button uses Gemini.
+>
+> **Voice model:** the multi-voice tool uses whatever `MYST_VOICE_MODEL` is set to in `.env.local` (default `fish-audio/drama-3`). Change it there to try a different TTS model.
 
 ---
 

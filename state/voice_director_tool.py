@@ -17,11 +17,14 @@ text with no brackets and it will be voiced in a neutral narration style.
 """
 import base64
 import json
+import os
 import re
 import urllib.request
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/audio/speech"
-MODEL = "fish-audio/drama-3"
+# Voice model used for multi-speaker scenes. Defaults to Fish Audio drama-3
+# (a directed-performance model). Override with MYST_VOICE_MODEL in .env.local.
+MODEL = os.environ.get("MYST_VOICE_MODEL") or "fish-audio/drama-3"
 
 
 class Tools:
