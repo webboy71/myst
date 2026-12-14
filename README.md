@@ -102,16 +102,20 @@ python dice.py '5d10>=6'
 
 ## 5. Multi-Voice TTS (Myst Voice Director)
 
-For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per line**. It drives the **Fish Audio `drama-3`** model, which reads a bracketed voice direction before each line.
+For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per speaker**. It drives the **Fish Audio `drama-3`** model.
 
-**Script format the GM uses:**
+**Script format (important — speaker tags are what separate the voices):**
 ```text
-[calm, low narrator] The rain fell across the Sump.
-[gruff male guard, suspicious] Halt. State your business.
-[young female netrunner, confident] I have a message for Mama Ozu.
+< | speaker:0 | >[low, gravelly, world-weary narrator] The rain fell across the Sump.
+< | speaker:1 | >[gruff male guard, suspicious] Halt. State your business.
+< | speaker:2 | >[young female netrunner, confident] I have a message for Mama Ozu.
 ```
+* Each `< | speaker:N | >` tag maps to its own voice slot; the `[direction]` after it steers delivery.
+* Keep each character on the **same** speaker tag throughout the scene.
 
 The rendered MP3 is saved to `tmp/scene_<hash>.mp3` (gitignored) so you can play it in the desktop app.
+
+> **Tone tip:** if a scene still sounds like one voice, it usually means the script only uses bracket directions without `< | speaker:N | >` tags — delivery cues alone don't switch speakers, they only change how the *single* voice reads the line.
 
 * **On-Demand TTS (single voice):** Click the **speaker icon** beneath any AI message to stream narration via OpenRouter (currently `google/gemini-2.5-flash-tts`).
 * **Auto-Play TTS:** In your **Settings > Audio**, toggle **Auto-Play Response** ON so every turn plays aloud.

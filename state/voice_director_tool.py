@@ -3,14 +3,20 @@ Myst Voice Director — multi-voice narration and dialogue for the Myst GM.
 
 The GM MUST use this tool to voice narration, NPCs, and player dialogue when a
 scene benefits from distinct speakers. It sends a directed script to the
-Fish Audio `drama-3` model, which gives each line its own voice based on a
-`[voice direction]` tag.
+Fish Audio `drama-3` model.
 
-Script format — put a bracketed voice direction before each line:
+IMPORTANT — multi-speaker format (this is what actually separates voices):
+Prefix EACH line with a speaker tag `< | speaker:N | >` (N = 0, 1, 2, ...) and
+put the delivery direction in square brackets right after it:
 
-    [calm, low narrator] As dawn broke over the Sump...
-    [gruff male guard, suspicious] Halt. State your business.
-    [young female netrunner, confident] I have a message for Mama Ozu.
+    < | speaker:0 | >[low, gravelly, world-weary noir narrator] The rain fell.
+    < | speaker:1 | >[gruff male guard, suspicious] Halt. State your business.
+    < | speaker:2 | >[young female netrunner, confident] I have a message.
+
+- Each `< | speaker:N | >` maps to a voice slot. Untagged text defaults to speaker 0.
+- Bracket directions change how that line is DELIVERED within its voice.
+- Only so many turns back-to-back on the same speaker keep that voice consistent.
+- Keep each character on the SAME speaker tag throughout the scene.
 
 For a single line (or a plain message with no tags), it still works — pass the
 text with no brackets and it will be voiced in a neutral narration style.
