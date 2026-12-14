@@ -25,12 +25,16 @@
 
 ## 2. Starting a New Session
 
-1. Select your **Myst Game Master** model preset in Open WebUI.
+1. Select your **Myst Game Master** model preset in Open WebUI:
+   * **Myst Game Master (Dark Future)** — the cyberpunk campaign (New Babel / Neon Sprawl). Its GM prompt includes the grim "Dark Future Voice Kit" for gritty multi-voice scenes.
+   * **Myst Game Master (Fantasy)** — a fresh fantasy campaign. On first use the GM runs a session-zero with you, then writes a world bible to `lore/fantasy/world_bible.md` and a live tracker to `state/tracker_fantasy.md`.
 2. Confirm your **Filesystem (`mcpo`)** tool toggle is active in the chat input bar (`+` menu).
 3. Send an opening prompt such as:
    > *"Read `state/tracker.md` and `INDEX.md` to get your bearings, then begin the scene at our current location."*
 
-The model will read your current stats, inventory, and location from `state/tracker.md` before writing its first reply.
+The model will read your current stats, inventory, and location from the relevant tracker before writing its first reply.
+
+> **Multiple campaigns:** presets are genre shells — lore + a tracker file define the game. To start a brand-new genre, add lore files under `lore/` (e.g. `lore/your-world/`), and have the GM write a fresh tracker (`state/tracker_<name>.md`) in session-zero. The Dark Future and Fantasy presets show the pattern. Each preset's system prompt names its own lore folder and tracker file, so parallel campaigns don't bleed into each other.
 
 ---
 
