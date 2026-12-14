@@ -72,7 +72,7 @@ if (Test-PortInUse 8000) {
     # Start in its own console window. "." is passed instead of an absolute path and the
     # child's working directory is set to $RepoRoot, which avoids Start-Process quoting
     # pitfalls when the repo path contains spaces.
-    Start-Process powershell -WorkingDirectory $RepoRoot -ArgumentList "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem ."
+    Start-Process powershell -WorkingDirectory $RepoRoot -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem ."
 }
 
 # Wait until mcpo's OpenAPI endpoint responds (poll instead of a blind sleep)
@@ -125,9 +125,9 @@ uvx --python 3.12 open-webui@latest serve --host 0.0.0.0 --port 8080
    * **Text-to-Speech Engine:** `OpenAI`
    * **API Base URL:** `https://openrouter.ai/api/v1`
    * **API Key:** `<YOUR_OPENROUTER_API_KEY>`
-   * **TTS Model:** Enter a valid speech model slug from `https://openrouter.ai/api/v1/audio/speech/models`
-   * **TTS Voice:** Enter a valid voice ID supported by that model
-   * **Additional Parameters:** `{"response_format": "mp3"}` *(Critical: prevents raw PCM playback failure in browsers)*
+   * **TTS Model:** Enter a valid speech model slug from `https://openrouter.ai/api/v1/audio/speech/models`. Tested working: **`google/gemini-2.5-flash-tts`**.
+   * **TTS Voice:** Enter a valid voice ID supported by that model (e.g. **`Kore`** for Gemini 2.5 Flash TTS).
+   * **Additional Parameters:** leave empty `{}`. *(Do **not** set `response_format: mp3` here — Gemini/OpenRouter returns PCM and Open WebUI auto-transcodes it to MP3; forcing `mp3` causes a 400 from OpenRouter.)*
 3. *(Optional)* In your user **Settings > Audio**, toggle **Auto-Play Response** ON for hands-free voice narration.
 
 ### C. Connect Local Image Generation (ComfyUI / Automatic1111)

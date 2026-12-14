@@ -7,7 +7,7 @@
 ## 1. Starting & Stopping the Stack
 
 1. **Start Local Image Backend (Optional):** Launch ComfyUI (`http://127.0.0.1:8188`) or Automatic1111 (`http://127.0.0.1:7860`) if you want inline scene images.
-2. **Launch Myst:** In PowerShell, navigate into the repo folder and run `.\start_myst_stack.ps1`.
+2. **Launch Myst:** In the repo folder, double-click **`start_myst_stack.cmd`** (or run `.\start_myst_stack.cmd`). It wraps the PowerShell launcher with `-ExecutionPolicy Bypass`, so it works even if your machine's execution policy is Restricted. To run the script directly, use `powershell -ExecutionPolicy Bypass -File .\start_myst_stack.ps1`.
    * Terminal 1 runs `mcpo` on `http://127.0.0.1:8000` (exposing the repo root as OpenAPI tools; the path is resolved dynamically from the script's own location, so it doesn't have to be `C:\myst`).
    * Terminal 2 runs Open WebUI on `http://0.0.0.0:8080`.
 3. **Connect from Any Device:**

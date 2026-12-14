@@ -20,7 +20,7 @@ if (Test-PortInUse 8000) {
     # Start in its own console window. "." is passed instead of an absolute path and the
     # child's working directory is set to $RepoRoot, which avoids Start-Process quoting
     # pitfalls when the repo path contains spaces.
-    Start-Process powershell -WorkingDirectory $RepoRoot -ArgumentList "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem ."
+    Start-Process powershell -WorkingDirectory $RepoRoot -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-NoExit", "-Command", "uvx mcpo --host 127.0.0.1 --port 8000 -- npx -y @modelcontextprotocol/server-filesystem ."
 }
 
 # Wait until mcpo's OpenAPI endpoint responds (poll instead of a blind sleep)
