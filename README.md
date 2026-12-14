@@ -59,7 +59,38 @@ While Open WebUI lets you edit messages directly, using `((REDO: ...))` instruct
 
 ---
 
-## 4. Multimedia Controls (TTS & Scene Images)
+## 4. Dice Rolling (Myst Dice Roller)
+
+The GM is **required** to make every die roll through the **Myst Dice Roller** tool — it never improvises results. The `myst_dice_roller` tool is attached to the *Myst Game Master* preset, so just ask for a roll in chat and the GM will call it automatically.
+
+**Notation the engine understands:**
+
+| Example | Meaning |
+| :--- | :--- |
+| `1d20+5` | d20 check with a +5 modifier |
+| `2d20kh1` | Advantage (keep highest) |
+| `2d20kl1` | Disadvantage (keep lowest) |
+| `4d6kh3` | Best 3 of 4 |
+| `4d6dl1` | Drop lowest 1 |
+| `3d6!` | Exploding dice |
+| `4d6r1` | Reroll 1s |
+| `5d10>=6` | Success pool (count dice ≥ 6) |
+| `6d6<3` | Success pool (count dice < 3) |
+| `4dF` | Fudge / Fate dice |
+| `d%` | Percentile / d100 |
+
+**Run it yourself from the command line** (the standalone engine in the repo):
+
+```text
+python dice.py '1d20+5'
+python dice.py '2d20kh1+3'
+python dice.py '4d6kh3'
+python dice.py '5d10>=6'
+```
+
+---
+
+## 5. Multimedia Controls (TTS & Scene Images)
 
 * **On-Demand TTS:** Click the **speaker icon** beneath any AI message to stream MP3 narration via OpenRouter.
 * **Auto-Play TTS:** Open your personal **Settings > Audio** in Open WebUI and toggle **Auto-Play Response** ON so every turn plays aloud automatically.
@@ -67,7 +98,7 @@ While Open WebUI lets you edit messages directly, using `((REDO: ...))` instruct
 
 ---
 
-## 5. Git Workflow Tips (`webboy71/myst`)
+## 6. Git Workflow Tips (`webboy71/myst`)
 
 * **Commit** your scripts (`start_myst_stack.ps1`), guides, system prompts, and curated `state/` or `scenes/` snapshots.
 * **Keep large copyrighted books or massive raw transcripts out of public pushes** by adding rules like `lore/*.txt` or `transcripts/*.md` to `.gitignore` if your repo is public.
