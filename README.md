@@ -102,20 +102,22 @@ python dice.py '5d10>=6'
 
 ## 5. Multi-Voice TTS (Myst Voice Director)
 
-For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per speaker**. It drives the **Fish Audio `drama-3`** model.
+For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per speaker** via the Fish Audio native API.
 
 **Script format (important — speaker tags are what separate the voices):**
 ```text
-< | speaker:0 | >[low, gravelly, world-weary narrator] The rain fell across the Sump.
-< | speaker:1 | >[gruff male guard, suspicious] Halt. State your business.
-< | speaker:2 | >[young female netrunner, confident] I have a message for Mama Ozu.
+<|speaker:0|>[low, gravelly, world-weary narrator] The rain fell across the Sump.
+<|speaker:1|>[gruff male guard, suspicious] Halt. State your business.
+<|speaker:2|>[young female netrunner, confident] I have a message for Mama Ozu.
 ```
-* Each `< | speaker:N | >` tag maps to its own voice slot; the `[direction]` after it steers delivery.
+* Each `<|speaker:N|>` tag maps to its own voice slot; the `[direction]` after it steers delivery.
 * Keep each character on the **same** speaker tag throughout the scene.
 
 The rendered MP3 is saved to `tmp/scene_<hash>.mp3` (gitignored) so you can play it in the desktop app.
 
-> **Tone tip:** if a scene still sounds like one voice, it usually means the script only uses bracket directions without `< | speaker:N | >` tags — delivery cues alone don't switch speakers, they only change how the *single* voice reads the line.
+**Credentials & model:** the tool reads `FISH_API_KEY` (Fish Audio native API — sign up at app.fish.audio) and `FISH_MODEL` (default `s2.1-pro-free`, which is free; paid alternatives like `drama-3` and `s3-pro` give the best directed performances but need API credit). Both live in the gitignored `.env.local`. A Fish key of `sk-fish-...` goes there — never in committed files.
+
+> **Tone tip:** if a scene still sounds like one voice, it usually means the script only uses bracket directions without `<|speaker:N|>` tags — delivery cues alone don't switch speakers, they only change how the *single* voice reads the line.
 
 * **On-Demand TTS (single voice):** Click the **speaker icon** beneath any AI message to stream narration via OpenRouter (currently `google/gemini-2.5-flash-tts`).
 * **Auto-Play TTS:** In your **Settings > Audio**, toggle **Auto-Play Response** ON so every turn plays aloud.
