@@ -102,30 +102,30 @@ python dice.py '5d10>=6'
 
 ## 5. Multi-Voice TTS (Myst Voice Director)
 
-For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per speaker** via the Fish Audio native API.
+For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per speaker** via **Kokoro 82M** (open-weight, multi-voice, no reference clips).
 
-**Script format (important — speaker tags are what separate the voices):**
+**Script format (important — speaker tags map to voice slots):**
 ```text
 <|speaker:0|>[low, gravelly, world-weary narrator] The rain fell across the Sump.
 <|speaker:1|>[gruff male guard, suspicious] Halt. State your business.
 <|speaker:2|>[young female netrunner, confident] I have a message for Mama Ozu.
 ```
-* Each `<|speaker:N|>` tag maps to its own voice slot; the `[direction]` after it steers delivery.
+* Each `<|speaker:N|>` tag maps to a voice slot; the `[direction]` labels the character (Kokoro's assigned voice does the acting).
 * Keep each character on the **same** speaker tag throughout the scene.
 
-The rendered MP3 is saved to `tmp/scene_<hash>.mp3` (gitignored) so you can play it in the desktop app.
+The tool renders each speaker with its Kokoro voice and stitches the lines into one MP3 saved to `tmp/scene_<hash>.mp3` (gitignored).
 
-**Credentials & model:** the tool reads `FISH_API_KEY` (Fish Audio native API — sign up at app.fish.audio) and `FISH_MODEL` (default `s2.1-pro-free`, which is free; paid alternatives like `drama-3` and `s3-pro` give the best directed performances but need API credit). Both live in the gitignored `.env.local`. A Fish key of `sk-fish-...` goes there — never in committed files.
+**Voices:** configured in the gitignored `.env.local` — `KOKORO_VOICES=am_onyx,am_echo,am_fenrir,af_nova,am_adam` (one Kokoro voice ID per slot, narrator = first). Full catalog at `https://openrouter.ai/api/v1/audio/speech/models/hexgrad/kokoro-82m` (54 voices). Bracket directions are accepted but stripped — the assigned voice carries the tone.
 
-> **Tone tip:** if a scene still sounds like one voice, it usually means the script only uses bracket directions without `<|speaker:N|>` tags — delivery cues alone don't switch speakers, they only change how the *single* voice reads the line.
+> **Tone tip:** if a scene still sounds like one voice, it's because unrelated lines share the same speaker tag — each new character needs its own `<|speaker:N|>` number.
 
 * **On-Demand TTS (single voice):** Click the **speaker icon** beneath any AI message to stream narration via OpenRouter (currently `google/gemini-2.5-flash-tts`).
 * **Auto-Play TTS:** In your **Settings > Audio**, toggle **Auto-Play Response** ON so every turn plays aloud.
 * **Scene Images:** Toggle **Image** ON in the composer's `+` menu (or ask the GM) to render an image via ComfyUI/A1111.
 
-> **Note:** Fish Audio `drama-3` uses voice *directions* (not named voices), so it works through the `voice_scene` tool — not through Open WebUI's built-in voice dropdown. The built-in speaker button uses Gemini.
+> **Note:** Kokoro renders each speaker line separately (one voice per request) and the tool stitches them — so it works through the `voice_scene` tool effectively. The built-in speaker button uses Gemini TTS (`google/gemini-2.5-flash-tts`), which is separate from the multi-voice tool.
 >
-> **Voice model:** the multi-voice tool uses whatever `MYST_VOICE_MODEL` is set to in `.env.local` (default `fish-audio/drama-3`). Change it there to try a different TTS model.
+> **Voice model:** the multi-voice tool uses whatever `KOKORO_MODEL` is set to in `.env.local` (default `hexgrad/kokoro-82m`). Change it there to try a different TTS model.
 
 ---
 
