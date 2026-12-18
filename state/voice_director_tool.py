@@ -187,7 +187,7 @@ class Tools:
             mp3_bytes, scene_id, __request__, __user__, __event_emitter__, __chat_id__, __message_id__
         )
         usage = "; ".join(f"{label} -> {voice}" for label, voice in resolved)
-        return f"Voiced scene {scene_id}: {len(lines)} line(s). Casting used: {usage}. {attach}"
+        return f"Audio rendered ({len(lines)} line(s); casting: {usage}). {attach}"
 
     # ------------------------------------------------------------------ #
 
@@ -232,17 +232,19 @@ class Tools:
                 return f.read()
 
     async def _attach_audio(self, mp3_bytes, scene_id, request, user, event_emitter, chat_id, message_id) -> str:
+        """Upload the mp3 into Open WebUI so it is served, and return an inline
+        <audio> tag the GM appends at the END of the scene text. The frontend
+        renders <audio>src</audio> as an inline player (no popup)."""
         try:
             from open_webui.models.files import Files, FileForm
             from open_webui.storage.provider import Storage
-            from open_webui.models.chats import Chats
 
             if not request or not user:
-                return "Audio ready (chat attachment unavailable in this context)."
+                return "Audio rendered but could not be hosted (no request context)."
 
             user_id = user.get("id") if isinstance(user, dict) else getattr(user, "id", None)
             if not user_id:
-                return "Audio ready (no user id to attach)."
+                return "Audio rendered but no user id to host it."
 
             import uuid
 
@@ -261,36 +263,17 @@ class Tools:
                 ),
             )
             if not file_item:
-                return "Audio ready (could not register file in Open WebUI)."
+                return "Audio rendered but could not register in Open WebUI."
 
             content_url = f"/api/v1/files/{file_id}/content"
-            file_entry = {
-                "type": "file",
-                "id": file_id,
-                "name": filename,
-                "url": content_url,
-                "path": content_url,
-                "content_type": "audio/mpeg",
-                "size": len(mp3_bytes),
-                "meta": {"content_type": "audio/mpeg", "name": filename},
-            }
-
-            if chat_id and message_id:
-                try:
-                    await Chats.add_message_files_by_id_and_message_id(chat_id, message_id, [file_entry])
-                except Exception as e:
-                    print("add_message_files error:", e)
-
-            if event_emitter:
-                try:
-                    await event_emitter({"type": "chat:message:files", "data": {"files": [file_entry]}})
-                except Exception as e:
-                    print("event_emitter error:", e)
-
-            return f"Audio attached to chat (playable inline): {content_url}"
+            audio_tag = f"<audio>{content_url}</audio>"
+            return (
+                "Audio is hosted. Append this EXACT line at the very end of the scene text "
+                f"(do not change it, do not wrap it in code fences):\n{audio_tag}"
+            )
         except Exception as e:
             print("attach_audio error:", e)
-            return f"Audio ready but could not attach to chat: {e}"
+            return f"Audio rendered but could not attach to chat: {e}"
 
     def _hash(self, text: str) -> str:
         import hashlib
