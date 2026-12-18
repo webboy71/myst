@@ -266,7 +266,11 @@ class Tools:
                 return "Audio rendered but could not register in Open WebUI."
 
             content_url = f"/api/v1/files/{file_id}/content"
-            audio_tag = f"<audio>{content_url}</audio>"
+            # Wrap in <div> so `marked` tokenizes it as block-level HTML; the
+            # frontend's HTMLToken.svelte then extracts the src and renders an
+            # inline <audio> player (controls). A bare <audio> tag stays inert
+            # text because marked does not treat <audio> as block HTML.
+            audio_tag = f"<div><audio>{content_url}</audio></div>"
             return (
                 "Audio is hosted. Append this EXACT line at the very end of the scene text "
                 f"(do not change it, do not wrap it in code fences):\n{audio_tag}"
