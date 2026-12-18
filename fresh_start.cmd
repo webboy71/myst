@@ -78,13 +78,15 @@ rem Reset voice_cast to a single Narrator row (keep the pool intact).
 
 echo  Campaign state and voice cast reset.
 
-rem --- Open the pre-seeded chat ------------------------------------------
-rem URL-encoded session-zero prompt (spaces -> +, commas -> %2C, em-dash -> %E2%80%94)
-set "PROMPT=Read%20state/tracker.md,%20state/voice_casting.md,%20and%20state/audio_settings.md,%20then%20run%20a%20session%20zero%20with%20me%20-%20fresh%20campaign,%20auto-cast%20voices%20as%20characters%20appear."
-
-start "" "http://127.0.0.1:8080/?models=myst-gm&tools=myst_dice_roller,myst_voice_director&q=%PROMPT%"
+rem --- Show the pre-seeded URL (user opens it on their device) -------------
+rem The prompt uses '+' for spaces to avoid cmd's '%20' -> '0' mangling.
+set "PROMPT=Read+state/tracker.md,+state/voice_casting.md,+and+state/audio_settings.md,+then+run+a+session+zero+with+me+-+fresh+campaign,+auto-cast+voices+as+characters+appear."
 
 echo(
-echo  Opening Myst Game Master (Dark Future) with a fresh session...
+echo  Fresh start ready. Open this URL in your browser to begin session zero:
+echo(
+echo  http://127.0.0.1:8080/?models=myst-gm^&tools=myst_dice_roller,myst_voice_director^&q=%PROMPT%
+echo(
+echo  (From another device, replace 127.0.0.1 with this PC's LAN/Tailscale address.)
 echo  Tip: tick "Myst Filesystem" in the chat's "+" menu once (can't be pre-ticked via URL).
 endlocal
