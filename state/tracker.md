@@ -2,51 +2,51 @@
 
 ## Campaign
 - **Setting:** Neon Sprawl / New Babel
-- **Tone:** Edgerunner heists; cold professional netrunner; high-tech, low-life
+- **Tone:** Neon-noir mystery; high-tech, low-life
 - **Rules:** Rules-light d20 — roll d20 + attribute + relevant tag against DC 12 (risky), 16 (hard), or 20 (extreme)
-- **Continuity:** Fresh session-zero campaign. Earlier Vesper draft replaced.
+- **Continuity:** Fresh campaign; previous drafts and scenes are not carried over.
+- **Audio:** AUTO_AUDIO off; scenes are text-first, with an offer to render dialogue audio.
 
 ## Active Session
-- **Current Date / Time:** Night 1 — 02:17, acid drizzle; roughly four hours until dawn
-- **Current Location:** The Ninth Lung noodle stall, The Sump, Level 9
+- **Current Date / Time:** Night 1 — 02:41, acid drizzle
+- **Current Location:** Flooded dead-drop, Level 12, The Sump
 - **Active Quests / Objectives:**
-  - **Cold Vault:** Juno Kade is offering a job: infiltrate Helios BioGen's off-book free clinic on Level 42 and extract a cold shard from the cranial vault of Dr. Ilan Rho before the corporate cleanup team arrives at dawn. Half up front in unmarked creds.
-  - **The Handler's Leverage:** Morrow's old Spire handler still holds the original neural profile—and knows how to use it.
+  - **The Courier Who Never Arrived:** Ghostline courier Tallow vanished in a flooded Sump tunnel with a hot memory shard. The last signal came from a dead drop on Rill's old route. The shard is broadcasting a countdown ping every sixty seconds.
+  - **The Handler's Leverage:** Rill's old Spire handler still holds the original neural profile—and knows how to use it.
 
 ## Player Character
-- **Handle:** Morrow — GM-suggested; player may rename.
-- **Role:** Netrunner — Ghost
-- **Origin:** Spire-trained prodigy, burned out
-- **Home Turf:** The Sump, Level 9
-- **Demeanor:** Cold professional
+- **Handle:** Rill — GM-suggested; player may rename.
+- **Role:** Netrunner — Ghostline Courier
+- **Origin:** Sump-born Ghostline autodidact
+- **Home Turf:** The Sump
+- **Demeanor:** Wary and watchful
 - **Goal:** A clean identity and a way out of New Babel
-- **Fear:** The old Spire handler owns Morrow's original neural profile
+- **Fear:** The old Spire handler owns Rill's original neural profile
 - **Pronouns:** Not specified
 - **Status / Conditions:** Healthy; Health 4/4; Composure 6/6; Static 0/6
-- **Attributes:** Tech +3 | Street +1 | Resolve +1 | Body −1
-- **Tags:** Intrusion +2; ICEbreaking +2; Stealth +2; Streetwise +1; Forgery +1
+- **Attributes:** Tech +2 | Street +2 | Resolve +1 | Body −1
+- **Tags:** Intrusion +2; Streetwise +2; Stealth +2; ICEbreaking +1; Forgery +1
 - **Cyberware:** Neural jack; optical HUD overlay
-- **Cyberdeck:** Tin Saint — scavenged Sump-built deck, custom firmware; fragile, quiet, and hard for corporate scanners to fingerprint
-- **Inventory:** Tin Saint cyberdeck; compact stun pistol; burner comm-link; lockpick set; rain-cut jacket; ₵200 in traceable creds; 2 Zero-Tokens
-- **Crew Role:** Founding professional; the crew needs Morrow's quiet competence, and Morrow needs their muscle.
+- **Cyberdeck:** Scrap Prophet — Sump-built from salvaged AetherNet parts; fragile, quiet, and hard for corporate scanners to fingerprint
+- **Inventory:** Scrap Prophet cyberdeck; compact stun pistol; burner comm-link; lockpick set; rain-cut jacket; ₵180 in traceable creds; 3 Zero-Tokens
+- **Crew Role:** The local anchor; the crew grew up with Rill and trusts Rill's routes and instincts.
 
 ## Key NPCs & Relationships
 | Name | Location | Disposition | Notes |
 | :--- | :--- | :--- | :--- |
-| Juno Kade | The Sump, Level 9 | Transactional | Fixer with a cracked polymer faceplate; offering the Cold Vault job; half up front in unmarked creds |
-| Brass | The Sump, Level 9 | Wary ally | Crew muscle; old KHI security chrome and a bad knee; "Muscle. Mostly." |
-| Sickle | Nearby, The Sump | Ally | Crew wheelman; waiting with a vehicle |
-| Doc Vey | Sump / Mid-Grid | Ally | Crew ripperdoc; keeps Morrow's neural jack clean; no free work |
-| The Old Handler | The Spire | Adversarial | Still possesses Morrow's original neural map; name and current position unknown |
-| The Client | Unknown | Unknown | Anonymous Johnson behind the Cold Vault job; paid half up front in unmarked creds |
+| Old Marrow | Ghostline dispatch shack / comms | Ally; transactional | Ghostline dispatcher who knows every flooded tunnel and keeps a ledger of favors. Voice: am_echo. |
+| Tallow | Missing; last signal at the Level 12 dead-drop | Unknown; missing | Ghostline courier who vanished with a hot memory shard. The shard is pinging a countdown every sixty seconds. Voice: am_fenrir (recorded and distorted). |
+| Rill's old handler | The Spire | Adversarial | Still holds Rill's original neural profile; identity and exact position unknown. |
+| Pike | The Sump | Ally | Crew muscle; local anchor crew. |
+| Soot | The Sump | Ally | Crew wheelman; knows the flooded routes. |
 
 ## Session Zero Decisions
-- Role: Netrunner; specialty: Ghost infiltration and data extraction.
-- Origin: Spire-trained prodigy, burned out; home turf: The Sump.
-- Demeanor: Cold professional; goal: a clean identity and way out; fear: the old handler owns Morrow's neural profile.
-- Attributes: Specialist array; Ghost Package tags.
-- Chrome: Minimalist ghost; Static 0/6.
-- Deck: Tin Saint; weapon: compact stun pistol; funds: ₵200 and 2 Zero-Tokens.
-- Crew bond: Founding professional; main contact: Juno Kade.
-- Opening job: The Cold Vault; meeting place: The Ninth Lung; twist: half up front in unmarked creds.
+- Focus: Neon-noir mystery; role: Netrunner; rules: rules-light d20.
+- Origin: Sump-born Ghostline autodidact; turf: The Sump.
+- Demeanor: Wary and watchful; goal: a clean identity and a way out; fear: the old handler owns Rill's neural profile.
+- Attributes: Sump rat array; Ghostline package tags.
+- Chrome: Bare wire; Static 0/6.
+- Deck: Scrap Prophet; weapon: compact stun pistol; funds: ₵180 and 3 Zero-Tokens.
+- Handle: Rill (GM-suggested); crew bond: local anchor; main contact: Old Marrow.
+- Opening mystery: The Courier Who Never Arrived; location: flooded dead-drop on Level 12; pressure: the shard is broadcasting a countdown.
 - Audio: AUTO_AUDIO off; offer to render dialogue scenes on request.
