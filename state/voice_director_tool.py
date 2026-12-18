@@ -170,6 +170,7 @@ class Tools:
 
         segments = []
         resolved = []
+        used_map = {}
         for label, text in lines:
             voice = _resolve(voices_pool, casting_obj, used_map, label)
             resolved.append((label, voice))

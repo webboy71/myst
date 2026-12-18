@@ -21,3 +21,5 @@ af_sarah, af_river, af_sky, af_alloy, af_aoede, bf_emma, bm_daniel
 | Character | Kokoro voice | Notes |
 | :--- | :--- | :--- |
 | Narrator | am_onyx | low, gravelly, world-weary noir narrator |
+| Old Marrow | am_echo | wary, dry, older Sump dispatcher; clipped and tired |
+| Tallow | am_fenrir | tense, breathless young courier; recorded and distorted |
