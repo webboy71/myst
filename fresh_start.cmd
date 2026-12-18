@@ -22,8 +22,8 @@ echo    3. Open Open WebUI in a new chat with Myst Game Master (Dark Future),
 echo       dice + voice tools enabled, and the session-zero prompt filled in.
 echo       (Tick "Myst Filesystem" in the chat's + menu once.)
 echo(
-choice /c yn /n /m "Proceed? [y/N]: "
-if errorlevel 2 (
+set /p CONFIRM=Proceed? Press Y then Enter for yes, or just Enter to cancel: 
+if /I not "%CONFIRM%"=="y" (
     echo  Cancelled. Nothing was changed.
     exit /b 0
 )
@@ -89,4 +89,7 @@ echo  http://127.0.0.1:8080/?models=myst-gm^&tools=myst_dice_roller,myst_voice_d
 echo(
 echo  (From another device, replace 127.0.0.1 with this PC's LAN/Tailscale address.)
 echo  Tip: tick "Myst Filesystem" in the chat's "+" menu once (can't be pre-ticked via URL).
+echo(
+echo  Press any key to close this window.
+pause >nul
 endlocal
