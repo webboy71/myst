@@ -205,13 +205,14 @@ class Tools:
 
             content_url = f"/api/v1/files/{file_id}/content"
             file_entry = {
-                "type": "audio",
+                "type": "file",
                 "id": file_id,
                 "name": filename,
                 "url": content_url,
                 "path": content_url,
                 "content_type": "audio/mpeg",
-                "meta": {},
+                "size": len(mp3_bytes),
+                "meta": {"content_type": "audio/mpeg", "name": filename},
             }
 
             # Persist to the current message so it survives refresh.
