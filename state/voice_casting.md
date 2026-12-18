@@ -18,8 +18,15 @@ am_michael, am_santa, af_kore, af_bella, af_heart, af_jessica, af_nicole,
 af_sarah, af_river, af_sky, af_alloy, af_aoede, bf_emma, bm_daniel
 
 ## Cast table
+
+> Recast log: Narrator am_onyx -> am_michael (player request). am_onyx is now free in the pool.
+> Recast log: Juno Kade am_adam -> am_eric (player request). am_adam is now free in the pool.
+> Recast log: Juno Kade am_eric -> af_heart (player request; Juno now voiced as a woman). am_eric is now free in the pool.
+> Recast log: Narrator am_michael -> bm_daniel (player request; British, cold, detached archival narration). am_michael is now free in the pool.
 | Character | Kokoro voice | Notes |
 | :--- | :--- | :--- |
-| Narrator | am_onyx | low, gravelly, world-weary noir narrator |
+| Narrator | bm_daniel | RECAST at player request (second casting). British, cold, dry, detached archival noir narration. (was am_onyx, then am_michael) |
 | Old Marrow | am_echo | wary, dry, older Sump dispatcher; clipped and tired |
 | Tallow | am_fenrir | tense, breathless young courier; recorded and distorted |
+| Dovetail | af_nova | Sump fixer; smoked-out, wheedling half-whisper, tired and dry |
+| Juno Kade | af_heart | RECAST at player request (third casting). Sump fixer, voiced as a woman; low, warm, smoked-out, tired wheedle. (was am_adam, then am_eric) |
