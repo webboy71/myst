@@ -2,15 +2,22 @@
 Myst Voice Director — multi-voice narration and dialogue for the Myst GM.
 
 The GM uses this tool to voice narration, NPCs, and player dialogue. It renders a
-directed scene with Kokoro 82M (hexgrad/kokoro-82m) via OpenRouter — one voice per
-character, stitched into one MP3 — and ATTACHES it to the chat so the player can
-play it inline while reading the scene. It does not leave temp copies around; to
-re-listen, re-run voice_scene.
+directed scene with one voice per character, stitched into one MP3 — and ATTACHES
+it to the chat so the player can play it inline while reading the scene. It does
+not leave temp copies around; to re-listen, re-run voice_scene.
+
+TTS ENGINE (config-only; flip in .env.local, restart the stack):
+  kokoro    (default) — hexgrad/kokoro-82m via OpenRouter. Voice IDs are Kokoro
+            slots, e.g. am_onyx, am_echo, af_nova.
+  elevenlabs          — elevenlabs/eleven-v4-turbo via OpenRouter. Premium voice
+            quality; voice IDs are ElevenLabs preset names (sarah, eric, ...).
+  Either engine bills your existing OPENROUTER_API_KEY. ElevenLabs v4 Turbo is
+  $40/M characters via OpenRouter (~$0.08 per 2,000-char scene); Kokoro is free.
 
 CONSISTENT VOICES: label each line by CHARACTER NAME, not a slot number. The GM
 reads `state/voice_casting.md` (single source of truth for character->voice) and
 passes the resulting map via the `casting` parameter. The same character always
-resolves to the same Kokoro voice, scene after scene.
+resolves to the same engine voice, scene after scene.
 
 SCRIPT FORMAT — prefix each line with a character tag, then (optionally) a
 direction in square brackets, then the spoken text:
@@ -19,21 +26,31 @@ direction in square brackets, then the spoken text:
     <|character:Juno Kade|>[smoked-out fixer, wheedling] Moth. You're late.
     <|character:Brass|>[flat muscle, monotone] Brass. Muscle. Mostly.
 
-Backward-compatible: `<|speaker:N|>` is also accepted and uses KOKORO_VOICES by index.
+Backward-compatible: `<|speaker:N|>` is also accepted and uses the active engine
+voice pool by index (KOKORO_VOICES or ELEVENLABS_VOICES).
 
 Parameters:
   script   - the directed scene text (character tags + text)
-  casting  - optional JSON object mapping character name -> Kokoro voice,
-             e.g. {"Narrator":"am_onyx","Juno Kade":"am_echo","Brass":"am_fenrir"}.
-             Characters not in casting fall back to KOKORO_VOICES by appearance
-             order (first new character = KOKORO_VOICES[0], etc.) so a scene still
-             renders even if the GM omitted the map; the returned message lists
-             which voice each character used so the GM can persist it to
+  casting  - optional JSON object mapping character name -> engine voice id,
+             e.g. {"Narrator":"am_onyx","Juno Kade":"am_echo"} (kokoro) or
+             {"Narrator":"george","Juno Kade":"sarah"} (elevenlabs).
+             Characters not in casting fall back to the engine voice pool by
+             appearance order (first new character = pool[0], etc.) so a scene
+             still renders even if the GM omitted the map; the returned message
+             lists which voice each character used so the GM can persist it to
              voice_casting.md.
 
 Environment (see .env.local):
-  OPENROUTER_API_KEY  = your OpenRouter key
+  OPENROUTER_API_KEY  = your OpenRouter key (billing for BOTH engines)
+  VOICE_ENGINE        = "kokoro" (default) or "elevenlabs"
   KOKORO_VOICES       = comma-separated Kokoro voice IDs, default pool
+  KOKORO_MODEL        = Kokoro model slug via OpenRouter (default hexgrad/kokoro-82m)
+  ELEVENLABS_MODEL    = ElevenLabs model slug via OpenRouter
+                        (default elevenlabs/eleven-v4-turbo)
+  ELEVENLABS_VOICES   = comma-separated ElevenLabs preset voice names, default pool
+                        (all published presets: george sarah adam alice bella bill
+                        brian callum charlie chris daniel eric harry jessica laura
+                        liam lily matilda river roger will)
 """
 import io
 import json
@@ -44,6 +61,19 @@ import tempfile
 import urllib.request
 
 KOKORO_URL = "https://openrouter.ai/api/v1/audio/speech"
+KOKORO_MODEL_DEFAULT = "hexgrad/kokoro-82m"
+ELEVENLABS_MODEL_DEFAULT = "elevenlabs/eleven-v4-turbo"
+KOKORO_DEFAULT_VOICES = [
+    "am_onyx", "am_echo", "am_fenrir", "af_nova", "am_adam",
+    "am_puck", "am_eric", "am_liam", "am_michael", "af_kore",
+]
+# Every preset voice ElevenLabs publishes for eleven-v4-turbo via OpenRouter
+# (source: https://openrouter.ai/api/v1/audio/speech/models/elevenlabs/eleven-v4-turbo)
+ELEVENLABS_DEFAULT_VOICES = [
+    "george", "sarah", "adam", "alice", "bella", "bill", "brian",
+    "callum", "charlie", "chris", "daniel", "eric", "harry", "jessica",
+    "laura", "liam", "lily", "matilda", "river", "roger", "will",
+]
 CHAR_RE = re.compile(r"<\s*\|\s*character\s*:\s*([^|]+?)\s*\|\s*>", re.IGNORECASE)
 SPEAKER_RE = re.compile(r"<\s*\|\s*speaker\s*:\s*(\d+)\s*\|\s*>", re.IGNORECASE)
 DIRECTION_RE = re.compile(r"\[[^\]]*\]")
@@ -130,8 +160,9 @@ class Tools:
         __message_id__=None,
     ) -> str:
         """
-        Render a multi-speaker scene with consistent per-character Kokoro voices
-        and attach the audio to the chat (playable inline, no popup needed).
+        Render a multi-speaker scene with consistent per-character voices (engine
+        from VOICE_ENGINE: "kokoro" or "elevenlabs") and attach the audio to the
+        chat (playable inline, no popup needed).
 
         Provide a script with a character tag before each line, e.g.:
             "<|character:Narrator|>[calm narrator] The rain fell."
@@ -141,17 +172,25 @@ class Tools:
         -> voice map used.
 
         :param script: The directed scene text (character tags + text).
-        :param casting: Optional JSON object mapping character name to Kokoro voice.
+        :param casting: Optional JSON object mapping character name to an engine
+            voice id (Kokoro id, e.g. "am_onyx", or ElevenLabs preset, e.g. "sarah").
         :return: Confirmation string with the voice map used; audio is attached
             to the chat as a playable file.
         """
         key = os.environ.get("OPENROUTER_API_KEY") or self.Valves.OPENROUTER_API_KEY
         if not key:
             return "Error: OPENROUTER_API_KEY not set. Add it to .env.local and restart the stack."
-        voices_pool = [v.strip() for v in os.environ.get("KOKORO_VOICES", "").split(",") if v.strip()] or [
-            "am_onyx", "am_echo", "am_fenrir", "af_nova", "am_adam",
-            "am_puck", "am_eric", "am_liam", "am_michael", "af_kore",
-        ]
+        engine = (os.environ.get("VOICE_ENGINE") or "kokoro").strip().lower()
+        if engine == "elevenlabs":
+            model = os.environ.get("ELEVENLABS_MODEL") or ELEVENLABS_MODEL_DEFAULT
+            voices_pool = [
+                v.strip() for v in os.environ.get("ELEVENLABS_VOICES", "").split(",") if v.strip()
+            ] or ELEVENLABS_DEFAULT_VOICES
+        else:
+            model = os.environ.get("KOKORO_MODEL") or KOKORO_MODEL_DEFAULT
+            voices_pool = [
+                v.strip() for v in os.environ.get("KOKORO_VOICES", "").split(",") if v.strip()
+            ] or KOKORO_DEFAULT_VOICES
         casting_obj = {}
         if casting:
             try:
@@ -174,7 +213,7 @@ class Tools:
         for label, text in lines:
             voice = _resolve(voices_pool, casting_obj, used_map, label)
             resolved.append((label, voice))
-            data = self._synthesize(text, voice, key)
+            data = self._synthesize(text, voice, key, model)
             if not data:
                 return f"Error: TTS failed for line starting '{text[:30]}'."
             segments.append(data)
@@ -191,8 +230,9 @@ class Tools:
 
     # ------------------------------------------------------------------ #
 
-    def _synthesize(self, text: str, voice: str, key: str):
-        payload = {"model": "hexgrad/kokoro-82m", "input": text, "voice": voice, "response_format": "mp3"}
+    def _synthesize(self, text: str, voice: str, key: str, model: str):
+        # One OpenRouter TTS call per line (both engines: Kokoro and ElevenLabs).
+        payload = {"model": model, "input": text, "voice": voice, "response_format": "mp3"}
         data = json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(
             KOKORO_URL,

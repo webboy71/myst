@@ -116,7 +116,10 @@ python dice.py '5d10>=6'
 
 ## 5. Multi-Voice TTS (Myst Voice Director)
 
-For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per speaker** via **Kokoro 82M** (open-weight, multi-voice, no reference clips).
+For dialogue scenes with two or more speakers (or narration + speech), the GM uses the **`voice_scene`** tool to render the scene as audio with **a distinct voice per speaker**. Two engines are supported, chosen by `VOICE_ENGINE` in `.env.local` (restart the stack to apply):
+
+* **`kokoro`** (default) — **Kokoro 82M** via OpenRouter: open-weight, multi-voice, no reference clips, free.
+* **`elevenlabs`** — **ElevenLabs Eleven v4 Turbo** via OpenRouter: premium voice quality; billed to your existing OpenRouter key at **$40/M characters** (~$0.08 per 2,000-char scene). Voice IDs are the 21 preset names `george sarah adam alice bella bill brian callum charlie chris daniel eric harry jessica laura liam lily matilda river roger will`.
 
 **Script format (important — speaker tags map to voice slots):**
 ```text
@@ -129,7 +132,7 @@ For dialogue scenes with two or more speakers (or narration + speech), the GM us
 
 The tool renders each speaker with its Kokoro voice and stitches the lines into one MP3 saved to `tmp/scene_<hash>.mp3` (gitignored).
 
-**Voices:** configured in the gitignored `.env.local` — `KOKORO_VOICES=am_onyx,am_echo,am_fenrir,af_nova,am_adam` (one Kokoro voice ID per slot, narrator = first). Full catalog at `https://openrouter.ai/api/v1/audio/speech/models/hexgrad/kokoro-82m` (54 voices). Bracket directions are accepted but stripped — the assigned voice carries the tone.
+**Voices:** configured in the gitignored `.env.local` — `KOKORO_VOICES=am_onyx,am_echo,am_fenrir,af_nova,am_adam` (Kokoro IDs; full 54-voice catalog at `https://openrouter.ai/api/v1/audio/speech/models/hexgrad/kokoro-82m`) or `ELEVENLABS_VOICES=<all 21 preset names>` (ElevenLabs). One voice per slot, narrator = first. Casting in `state/voice_casting.md` overrides the pool per character. Bracket directions are accepted but stripped — the assigned voice carries the tone.
 
 > **Tone tip:** if a scene still sounds like one voice, it's because unrelated lines share the same speaker tag — each new character needs its own `<|speaker:N|>` number.
 
@@ -137,9 +140,9 @@ The tool renders each speaker with its Kokoro voice and stitches the lines into 
 * **Auto-Play TTS:** In your **Settings > Audio**, toggle **Auto-Play Response** ON so every turn plays aloud.
 * **Scene Images:** Toggle **Image** ON in the composer's `+` menu (or ask the GM) to render an image via ComfyUI/A1111.
 
-> **Note:** Kokoro renders each speaker line separately (one voice per request) and the tool stitches them — so it works through the `voice_scene` tool effectively. The built-in speaker button uses Gemini TTS (`google/gemini-2.5-flash-tts`), which is separate from the multi-voice tool.
+> **Note:** both engines render each speaker line separately (one voice per request) and the tool stitches them — so it works through the `voice_scene` tool effectively. The built-in speaker button uses Gemini TTS (`google/gemini-2.5-flash-tts`), which is separate from the multi-voice tool.
 >
-> **Voice model:** the multi-voice tool uses whatever `KOKORO_MODEL` is set to in `.env.local` (default `hexgrad/kokoro-82m`). Change it there to try a different TTS model.
+> **Voice model:** engine, model, and voice pool all come from `.env.local` — `VOICE_ENGINE` (`kokoro` / `elevenlabs`), `KOKORO_MODEL` / `ELEVENLABS_MODEL`, and `KOKORO_VOICES` / `ELEVENLABS_VOICES`. Restart the stack after changing them.
 
 ---
 
