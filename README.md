@@ -36,6 +36,20 @@ The model will read your current stats, inventory, and location from the relevan
 
 > **Multiple campaigns:** presets are genre shells — lore + a tracker file define the game. To start a brand-new genre, add lore files under `lore/` (e.g. `lore/your-world/`), and have the GM write a fresh tracker (`state/tracker_<name>.md`) in session-zero. The Dark Future and Fantasy presets show the pattern. Each preset's system prompt names its own lore folder and tracker file, so parallel campaigns don't bleed into each other.
 
+### Starting completely fresh (one click)
+
+The repo includes **`fresh_start.cmd`** — run it (double-click, or `.\fresh_start.cmd` in PowerShell) to reset everything for a brand-new campaign:
+
+1. It asks **"Proceed? [y/N]"** — press `y`.
+2. It resets `state/tracker.md` and `state/voice_casting.md` to blank templates (no campaign state is preserved — by design; if you want to keep a campaign, commit it first).
+3. It **prints a URL** (it does not open a browser): a pre-seeded chat with **Myst Game Master (Dark Future)**, dice + voice tools pre-enabled, and the session-zero prompt filled in.
+
+**From your MacBook / other device:** take the printed URL and swap `127.0.0.1` for the Windows PC's LAN or Tailscale address (e.g. `192.168.88.190`), then open it in your browser.
+
+> **Note:** the `tools=` URL parameter can only pre-tick **local** tools (dice + voice). The **Filesystem** tool is a server tool and must be ticked **once per new chat** via the `+` menu — that's a platform limitation, not a setup issue.
+
+If you'd rather not keep any state at all: `fresh_start.cmd` deletes nothing — it just overwrites the two files to blank. Everything else (lore, scenes, transcripts) is untouched.
+
 ---
 
 ## 3. Daily Play & Commands
