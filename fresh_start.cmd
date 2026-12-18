@@ -1,15 +1,15 @@
 @echo off
 rem === Myst Fresh Start ==================================================
-rem One-click: reset campaign state + voice cast to blank, then open Open WebUI
-rem in a new chat with the Myst GM preset, local tools enabled, and the
-rem session-zero prompt pre-filled.
+rem One-click: reset campaign state + voice cast to blank, then print and copy
+rem to the clipboard the pre-seeded Open WebUI URL (Myst GM preset, local tools
+rem enabled, session-zero prompt pre-filled) - just paste it in your browser.
 rem
 rem   What it can't do: the filesystem (mcpo) tool is a server tool and can't be
 rem   pre-ticked via the URL `tools=` param (that only works for local workspace
 rem   tools). Tick "Myst Filesystem" once per new chat in the "+" menu.
 rem ========================================================================
 
-setlocal
+setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
 echo(
@@ -18,8 +18,9 @@ echo  -----------------
 echo  This will:
 echo    1. Reset state\tracker.md to a blank template
 echo    2. Reset state\voice_casting.md to the default Narrator row
-echo    3. Open Open WebUI in a new chat with Myst Game Master (Dark Future),
-echo       dice + voice tools enabled, and the session-zero prompt filled in.
+echo    3. Copy the pre-seeded Open WebUI URL to the clipboard - a new chat with
+echo       Myst Game Master (Dark Future), dice + voice tools enabled, and the
+echo       session-zero prompt filled in. You just paste it into your browser.
 echo       (Tick "Myst Filesystem" in the chat's + menu once.)
 echo(
 set /p CONFIRM=Proceed? Press Y then Enter for yes, or just Enter to cancel: 
@@ -78,18 +79,32 @@ rem Reset voice_cast to a single Narrator row (keep the pool intact).
 
 echo  Campaign state and voice cast reset.
 
-rem --- Show the pre-seeded URL (user opens it on their device) -------------
+rem --- Build and copy the pre-seeded URL -------------------------------
 rem The prompt uses '+' for spaces to avoid cmd's '%20' -> '0' mangling.
+rem The '&' chars are safe bare inside the quoted set form: NO caret escaping,
+rem or cmd stores '^&' in the variable (echo hides it, the clipboard does not).
 set "PROMPT=Read+state/tracker.md,+state/voice_casting.md,+and+state/audio_settings.md,+then+run+a+session+zero+with+me+-+fresh+campaign,+auto-cast+voices+as+characters+appear."
+set "BASEURL=http://127.0.0.1:8080/?models=myst-gm&tools=myst_dice_roller,myst_voice_director&q=%PROMPT%"
+
+rem Copy the URL to the Windows clipboard (shared with your MacBook via RDP).
+rem Pass it via $env:BASEURL instead of expanding it in the command line:
+rem cmd would re-insert caret escapes (^&) around the & in the expanded text,
+rem corrupting the URL before it reaches PowerShell.
+powershell -NoProfile -Command "Set-Clipboard -Value $env:BASEURL"
 
 echo(
-echo  Fresh start ready. Open this URL in your browser to begin session zero:
+echo  Fresh start ready.
 echo(
-echo  http://127.0.0.1:8080/?models=myst-gm^&tools=myst_dice_roller,myst_voice_director^&q=%PROMPT%
+echo  The URL to begin session zero has been copied to your clipboard.
 echo(
-echo  (From another device, replace 127.0.0.1 with this PC's LAN/Tailscale address.)
+echo  !BASEURL!
+echo(
+echo  From another device, replace 127.0.0.1 with this PC^'s LAN IP
+echo  ^(run `ipconfig` here, copy the IPv4 Address - e.g. 192.168.x.x^):
+echo(
 echo  Tip: tick "Myst Filesystem" in the chat's "+" menu once (can't be pre-ticked via URL).
 echo(
+echo  Just paste the URL into your browser (Cmd+V on the MacBook).
 echo  Press any key to close this window.
 pause >nul
 endlocal

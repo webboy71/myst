@@ -42,9 +42,9 @@ The repo includes **`fresh_start.cmd`** — run it (double-click, or `.\fresh_st
 
 1. It asks **"Proceed? [y/N]"** — press `y`.
 2. It resets `state/tracker.md` and `state/voice_casting.md` to blank templates (no campaign state is preserved — by design; if you want to keep a campaign, commit it first).
-3. It **prints a URL** (it does not open a browser): a pre-seeded chat with **Myst Game Master (Dark Future)**, dice + voice tools pre-enabled, and the session-zero prompt filled in.
+3. It **prints the URL and copies it to your clipboard** (it does not open a browser; the clipboard is shared with your MacBook over RDP, so just paste with Cmd+V): a pre-seeded chat with **Myst Game Master (Dark Future)**, dice + voice tools pre-enabled, and the session-zero prompt filled in.
 
-**From your MacBook / other device:** take the printed URL and swap `127.0.0.1` for the Windows PC's LAN or Tailscale address (e.g. `192.168.88.190`), then open it in your browser.
+**From your MacBook / other device:** paste the copied URL, then swap `127.0.0.1` for the Windows PC's LAN or Tailscale address (run `ipconfig` on the PC for its IPv4 Address, e.g. `192.168.88.190`).
 
 > **Note:** the `tools=` URL parameter can only pre-tick **local** tools (dice + voice). The **Filesystem** tool is a server tool and must be ticked **once per new chat** via the `+` menu — that's a platform limitation, not a setup issue.
 
