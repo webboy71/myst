@@ -26,6 +26,14 @@ direction in square brackets, then the spoken text:
     <|character:Juno Kade|>[smoked-out fixer, wheedling] Moth. You're late.
     <|character:Brass|>[flat muscle, monotone] Brass. Muscle. Mostly.
 
+AUDIO COMPLETENESS (non-negotiable): the script IS the audio. It MUST contain
+every line of the scene - ALL narration AND ALL dialogue, beat for beat, in the
+same order as the visible scene text. NEVER condense, prune, or "paraphrase for
+audio". Every narration paragraph between two dialogue lines must be its own
+<|character:Narrator|> line; narration is never optional, and never merged into
+a character's line. If a beat exists in the scene and is missing from this
+script, it is missing from the audio.
+
 Backward-compatible: `<|speaker:N|>` is also accepted and uses the active engine
 voice pool by index (KOKORO_VOICES or ELEVENLABS_VOICES).
 
@@ -167,6 +175,8 @@ class Tools:
         Provide a script with a character tag before each line, e.g.:
             "<|character:Narrator|>[calm narrator] The rain fell."
             "<|character:Juno Kade|>[smoked-out fixer] Moth. You're late."
+        THE SCRIPT MUST BE THE FULL SCENE: include ALL narration AND ALL dialogue,
+        never omit narration between dialogue lines.
         Pass `casting` (JSON object of character->voice) so characters keep the
         same voice across scenes. Returns a confirmation including the character
         -> voice map used.
