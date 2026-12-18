@@ -54,6 +54,7 @@ if not exist "state\tracker.md" (
 )
 
 rem Reset voice_cast to a single Narrator row (keep the pool intact).
+rem Pool is the ElevenLabs v4 Turbo presets (see .env.local VOICE_ENGINE=elevenlabs).
 > "state\voice_casting.md" (
     echo # Voice Cast - persistent character-to-voice assignments
     echo(
@@ -66,15 +67,14 @@ rem Reset voice_cast to a single Narrator row (keep the pool intact).
     echo   them here, and confirm to the player.
     echo - A character always keeps the SAME voice across all scenes.
     echo(
-    echo ## Voice pool ^(Kokoro 82M, US English^)
-    echo am_onyx, am_echo, am_fenrir, af_nova, am_adam, am_puck, am_eric, am_liam,
-    echo am_michael, am_santa, af_kore, af_bella, af_heart, af_jessica, af_nicole,
-    echo af_sarah, af_river, af_sky, af_alloy, af_aoede, bf_emma, bm_daniel
+    echo ## Voice pool ^(ElevenLabs Eleven v4 Turbo - US English, via OpenRouter^)
+    echo george, sarah, adam, alice, bella, bill, brian, callum, charlie, chris,
+    echo daniel, eric, harry, jessica, laura, liam, lily, matilda, river, roger, will
     echo(
     echo ## Cast table
-    echo     ^| Character ^| Kokoro voice ^| Notes ^|
+    echo     ^| Character ^| ElevenLabs voice ^| Notes ^|
     echo     ^| :--- ^| :--- ^| :--- ^|
-    echo     ^| Narrator ^| am_onyx ^| low, gravelly, world-weary noir narrator ^|
+    echo     ^| Narrator ^| george ^| low, gravelly, world-weary noir narrator ^|
 )
 
 echo  Campaign state and voice cast reset.

@@ -9,12 +9,11 @@ Rules for the GM:
   them here, and confirm to the player.
 - A character always keeps the SAME voice across all scenes.
 
-## Voice pool (Kokoro 82M, US English)
-am_onyx, am_echo, am_fenrir, af_nova, am_adam, am_puck, am_eric, am_liam,
-am_michael, am_santa, af_kore, af_bella, af_heart, af_jessica, af_nicole,
-af_sarah, af_river, af_sky, af_alloy, af_aoede, bf_emma, bm_daniel
+## Voice pool (ElevenLabs Eleven v4 Turbo - US English, via OpenRouter)
+george, sarah, adam, alice, bella, bill, brian, callum, charlie, chris,
+daniel, eric, harry, jessica, laura, liam, lily, matilda, river, roger, will
 
 ## Cast table
-    | Character | Kokoro voice | Notes |
+    | Character | ElevenLabs voice | Notes |
     | :--- | :--- | :--- |
-    | Narrator | am_onyx | low, gravelly, world-weary noir narrator |
+    | Narrator | george | low, gravelly, world-weary noir narrator |
