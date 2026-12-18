@@ -17,3 +17,5 @@ daniel, eric, harry, jessica, laura, liam, lily, matilda, river, roger, will
     | Character | ElevenLabs voice | Notes |
     | :--- | :--- | :--- |
     | Narrator | george | low, gravelly, world-weary noir narrator |
+    | Odile Vane | sarah | Sump fixer; smoked-out, patient, wheedling half-whisper, tired lungs |
+    | Kestrel | harry | Wren "Kestrel" Adesanya, PC netrunner; quick, breathless, wired, young, tense — male |

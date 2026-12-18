@@ -3,7 +3,7 @@
 Player preference toggle. Read this file at the start of every session and whenever
 the player changes the setting. Values: `on` or `off`.
 
-AUTO_AUDIO: off
+AUTO_AUDIO: on
 
 What each value means:
 - `on`  -> After finishing a dialogue scene with distinct speakers, ALWAYS call
