@@ -59,6 +59,41 @@ def convert_pdf(converter, pdf: Path, out_md: Path) -> None:
     out_md.write_text(md, encoding="utf-8")
 
 
+def make_converter():
+    """Build a DocumentConverter, preferring an NVIDIA CUDA accelerator
+    (onnxruntime-gpu) and falling back to CPU when unavailable. OCR is disabled:
+    the bookshelf PDFs are digital-text, so the OCR stage is pure waste here."""
+    from docling.document_converter import PdfFormatOption, DocumentConverter
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import (
+        AcceleratorDevice,
+        AcceleratorOptions,
+        PdfPipelineOptions,
+    )
+
+    opts = PdfPipelineOptions()
+    opts.do_ocr = False  # digital-text PDFs: skip the OCR stage entirely
+    opts.do_code_enrichment = False
+    opts.do_formula_enrichment = False
+
+    device = AcceleratorDevice.AUTO
+    try:
+        import onnxruntime
+
+        if "CUDAExecutionProvider" in onnxruntime.get_available_providers():
+            print("[docling] ONNX CUDA provider present (torch is CPU-only here; using AUTO device)")
+        else:
+            print("[docling] ONNX CUDA provider missing")
+    except Exception as e:
+        print(f"[docling] accelerator probe failed ({e})")
+    opts.accelerator_options = AcceleratorOptions(device=device)
+
+    return DocumentConverter(
+        format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)},
+        show_progress=True,  # per-page tqdm bar -> progress + ETA in the log
+    )
+
+
 def run_system(sysname: str, cfg: dict) -> None:
     src = Path(cfg["source"])
     out_root = REPO / "books" / sysname
@@ -68,8 +103,6 @@ def run_system(sysname: str, cfg: dict) -> None:
     if not cfg.get("files"):
         print(f"[{sysname}] no files configured, nothing to do.")
         return
-
-    from docling.document_converter import DocumentConverter
 
     converter = None  # built lazily, only if something actually converts
     skipped, converted, failed = 0, 0, 0
@@ -88,7 +121,7 @@ def run_system(sysname: str, cfg: dict) -> None:
             continue
         if converter is None:
             print(f"[{sysname}] loading Docling models (first run only)...")
-            converter = DocumentConverter()
+            converter = make_converter()
 
         out_name = item.get("out") or (slugify(name) + ".md")
         out_path = out_root / out_name
