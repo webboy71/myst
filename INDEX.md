@@ -2,7 +2,7 @@
 
 Master index of all recorded scenes, keywords, and locations.
 
-**Current campaign:** session zero in progress. No scenes recorded yet.
+**Current campaign:** Cairn 2e — CAS-1: Trouble in Twin Lakes. Session One ended (paused) at Day 1, ~1pm. Scenes 001–002 recorded.
 
 ## Archived campaigns
 
@@ -16,4 +16,5 @@ Master index of all recorded scenes, keywords, and locations.
 ## Current campaign scenes
 | Scene # | Title / Slug | Date & Location | Keywords | Scene Card | Full Transcript |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | — | — | — |
+| 001 | The Isthmus, the Butcher, and the Reeve's Hand | Day 1 of the Harvest, late morning → midday — Isthmus Town: the market, the Butcher Shop (both floors) | Julius, Scrivener, Hesper, Dunston, hunter, white-fur curse, Omen 14, Flavia, Aldra, Rivulus painting, pendant, three squiggles, Tideborn, 750gp, 250gp, sales ledger, R.T. on account, alley trapdoor, cellar door, brass key, chain, drag-marks, Jandy, Drum, Giva, horse and wagon, Cities livery, Reeve Trellis, copying names | [card](scenes/scene_001_the_isthmus_butcher.md) | [transcript](transcripts/transcript_001_the_isthmus_butcher.md) |
+| 002 | The Long Table at Three, and the Boy in the Stable | Day 1 of the Harvest, midday → just past 1pm — Isthmus Town: Butcher Shop upstairs, stables, yard and alley of the Stuffed Inn | Reeve Trellis, Curious reaction 7, handshake, honest-ish, WIL save fail, Aldra's ledger, Flavia refuses, mind what you write down, stables, Drum, Jandy's horse, Cities livery, 15gp, 5gp a night, Wary, press failed, Drum's fear, northeast door, Die of Fate 3, chained trapdoor, brass key, two tithe crates, TITHE, arms of the Cities, public challenge, writ shown, seal, market Curious, Hesper, two hundred gold, long table, three o'clock, Giva, north road, purple door | [card](scenes/scene_002_the_long_table_at_three.md) | [transcript](transcripts/transcript_002_the_long_table_at_three.md) |

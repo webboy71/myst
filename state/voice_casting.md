@@ -28,6 +28,17 @@ daniel, eric, harry, jessica, laura, liam, lily, matilda, river, roger, will
     | DEADLIGHT (Chidi Okonkwo) | harry | LOCKED - player character, male. quick, wired, young, tense, flat. Handle was NULLSET; retired at player request. |
     | Ivy Sonn | sarah | Sump fixer; smoked-out, wheedling half-whisper, forty years of Sump air in the lungs |
 
+## Cairn campaign — CAS-1: Trouble in Twin Lakes
+    | Character | ElevenLabs voice | Notes |
+    | :--- | :--- | :--- |
+    | Narrator | george | LOCKED. low, dry, myth-adjacent storyteller, unhurried |
+    | Julius (Scrivener, PC) | harry | LOCKED - player character. stuttering, careful, sunken-faced clerk |
+    | Flavia | sarah | Butcher's wife; worn, warm, brave face over grief |
+    | Hesper | jessica | Dunston fish-seller; hard, clipped, resentful of the Cities |
+    | the hunter | adam | Market hunter; flat, tired, matter-of-fact |
+    | Reeve Trellis | roger | Stuffed Inn owner, Reeve of Isthmus Town; affected folksy drawl, forgets names |
+    | Drum | will | Giva's great-nephew, lanky sarcastic teen, works the Stuffed Inn and its stables |
+
 (Previous campaign's cast archived to `archive/kestrel_campaign/voice_casting.md` —
 Odile Vane = sarah, Kestrel = harry, Bex = alice. Those voices are free again
 for this campaign.)
