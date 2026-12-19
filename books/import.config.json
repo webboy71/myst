@@ -1,0 +1,10 @@
+{
+  "_docs": "Myst bookshelf importer config. Add one block per game system.\n  \"source\": folder on this machine where the PDFs live (absolute or relative to repo root).\n  \"files\":   each PDF to convert. \"file\" = name inside source; \"out\" = md filename in books/<system>/ (optional; defaults to the pdf name slugified).\n  Only listed files are converted - everything else in the source folder is ignored.\n  Re-running the importer never re-converts: unchanged files are skipped via books/<system>/.import-manifest.json.",
+  "cairn": {
+    "source": "C:/Users/Gaming/Documents/Cairn_2e",
+    "files": [
+      {"file": "Cairn_2e_Players_Guide_Pages.pdf", "out": "players-guide.md"},
+      {"file": "Cairn_2E_Wardens_Guide_Pages.pdf", "out": "wardens-guide.md"}
+    ]
+  }
+}

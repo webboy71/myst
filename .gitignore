@@ -33,5 +33,8 @@ Thumbs.db
 # Local scratch / test artifacts (not for public pushes)
 tmp/
 
+# Import manifests (local paths + hashes, machine-specific - never commit)
+books/**/.import-manifest.json
+
 # Local secrets (never commit API keys)
 .env.local

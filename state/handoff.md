@@ -5,23 +5,24 @@
 > back to them.
 
 ## Campaign
-- **System / preset:** Myst Game Master (Dark Future) — New Babel / Neon Sprawl.
-- **Lore bible:** `lore/cyberpunk_world_lore.md`
-- **Live tracker:** `state/tracker.md`
+- **System / game:** Cairn 2e (NSR — attribute checks, inventory slots, no classes)
+- **Rules:** `books/cairn/players-guide.md` + `books/cairn/wardens-guide.md`
+- **Preset:** Myst Game Master (Cairn) — `models=myst-gm-cairn`
+- **Live tracker:** `state/tracker_cairn.md`
 - **Scene index:** `INDEX.md`
-- **Voice cast:** `state/voice_casting.md`
-- **Audio setting:** `state/audio_settings.md` → **AUTO_AUDIO: on**
+- **Voice cast:** `state/voice_casting.md` (HARD LOCKS: Narrator = george, PC = harry)
+- **Audio setting:** `state/audio_settings.md` → AUTO_AUDIO
 
 ## Where the story is right now
-- **FRESH CAMPAIGN.** The previous campaign (Wren "Kestrel" Adesanya / "The Retrieval")
-  was archived to `archive/kestrel_campaign/` at the player's request — tracker, voice
-  cast, INDEX, three scene cards, three transcripts.
-- **Status:** Session zero in progress. No scenes played yet. Next scene number: **001**.
+- **NEW CAMPAIGN — Cairn.** Session zero not yet started. No scenes recorded.
+- Previous system (Dark Future / cyberpunk): existing presets + `state/tracker.md`
+  are untouched; its campaign can be resumed anytime by picking the Dark Future
+  preset instead. Archived campaigns live in `archive/`.
 
 ## Next beat
-- Collect session-zero answers (role, home turf, dial, hook), roll starting funds and
-  gear condition via `roll_dice`, write the PC into `state/tracker.md`, then cold-open
-  Scene 001 in the Sump with audio.
+- Session zero: read the players/wardens guides, create the PC (STR/DEX/WIL,
+  HP, items, one distinctive mark), roll for omens, then cold-open Scene 001 with
+  audio.
 
 ## Open threads
 - (none — new campaign)
