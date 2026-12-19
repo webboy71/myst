@@ -19,6 +19,7 @@ import hashlib
 import json
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -35,6 +36,10 @@ def sha256(path: Path) -> str:
                 break
             h.update(block)
     return h.hexdigest()
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
 def slugify(pdf_name: str) -> str:
@@ -145,6 +150,40 @@ def run_system(sysname: str, cfg: dict) -> None:
     print(f"[{sysname}] done: {converted} converted, {skipped} skipped, {failed} failed")
 
 
+def run_urls(sysname: str, cfg: dict) -> None:
+    """Download source-markdown files (e.g. Cairn adventures from GitHub) straight
+    into books/<system>/ - no PDF conversion. Idempotent via the same manifest."""
+    urls = cfg.get("urls") or []
+    if not urls:
+        return
+    out_root = REPO / "books" / sysname
+    out_root.mkdir(parents=True, exist_ok=True)
+    manifest = load_manifest(sysname)
+    for item in urls:
+        url = item["url"]
+        out_name = item.get("out") or (url.rstrip("/").split("/")[-1] or "download") + ".md"
+        out_path = out_root / out_name
+        key = "url:" + out_name
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "myst-importer"})
+            with urllib.request.urlopen(req, timeout=180) as r:
+                data = r.read()
+        except Exception as e:
+            print(f"[{sysname}] URL FAIL {url}: {e}")
+            continue
+        newhash = sha256_bytes(data)
+        prev = manifest.get(key)
+        if prev and prev.get("sha256") == newhash and out_path.exists():
+            print(f"[{sysname}] skip  {out_name}  (unchanged)")
+            continue
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(data)
+        manifest[key] = {"url": url, "sha256": newhash, "size": len(data),
+                         "downloaded_at": time.strftime("%Y-%m-%d %H:%M:%S")}
+        save_manifest(sysname, manifest)
+        print(f"[{sysname}] OK    {out_name}  <- {url}  ({len(data)} bytes)")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="PDF -> Markdown bookshelf importer")
     ap.add_argument("systems", nargs="*", help="system names from import.config.json; empty = all")
@@ -167,6 +206,7 @@ def main() -> None:
             print(f"unknown system: {name} (see books/import.config.json)")
             sys.exit(2)
         run_system(name, systems[name])
+        run_urls(name, systems[name])
 
 
 if __name__ == "__main__":

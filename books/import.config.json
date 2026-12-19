@@ -5,6 +5,9 @@
     "files": [
       {"file": "Cairn_2e_Players_Guide_Pages.pdf", "out": "players-guide.md"},
       {"file": "Cairn_2E_Wardens_Guide_Pages.pdf", "out": "wardens-guide.md"}
+    ],
+    "urls": [
+      {"url": "https://raw.githubusercontent.com/yochaigal/cairn/main/adventures/first-party/cas-1.md", "out": "adventures/cas-1-trouble-in-twin-lakes.md"}
     ]
   }
 }
